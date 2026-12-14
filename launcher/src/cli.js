@@ -54,13 +54,20 @@ async function main() {
     const timeout = Number(o.timeout || 0) * 1000;
     // usado no teste automático: sucesso quando o jogo termina de carregar
     const ready = /Sound engine started|Created: \d+x\d+x\d+ minecraft:textures\/atlas\/blocks/;
+    const broken = /\[FATAL\]|Error during pre-loading phase|Missing or unsupported mandatory dependencies/;
     await new Promise((resolve, reject) => {
       let ok = false;
+      let failed = false;
       const p = m.launch(
         spec,
         (t) => {
           process.stdout.write(t);
-          if (timeout && !ok && ready.test(t)) {
+          if (timeout && !ok && broken.test(t)) {
+            failed = true;
+            console.log('\n[TESTE] O jogo carregou com erro de mods.');
+            setTimeout(() => p.kill(), 2000);
+          }
+          if (timeout && !ok && !failed && ready.test(t)) {
             ok = true;
             console.log('\n[TESTE] Jogo carregou com sucesso.');
             setTimeout(() => p.kill(), 3000);
