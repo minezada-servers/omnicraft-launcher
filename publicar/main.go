@@ -387,8 +387,9 @@ func convertModrinth(cfg Config, files []file) ([]file, error) {
 
 func sideOf(client, server string) string {
 	switch {
-	case client == "unsupported" && server != "unsupported":
-		return "server"
+	// mods marcados como "só servidor" no Modrinth vão para os dois lados: essa marcação
+	// costuma estar errada (ex.: Lithostitched é exigido pelo Terralith no cliente)
+	// e um mod a mais no cliente não quebra o jogo.
 	case server == "unsupported" && client != "unsupported":
 		return "client"
 	default:
