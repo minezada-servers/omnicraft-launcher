@@ -1,0 +1,87 @@
+name: Testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.24' }
+      - run: npm ci
+        working-directory: launcher
+      - run: npm test
+        working-directory: launcher
+      - run: go vet ./... && go build ./...
+        working-directory: publicar
+
+  # Teste completo: publica um modpack de teste com um mod real do Modrinth,
+  # instala Java + Minecraft + NeoForge do zero e abre o jogo até carregar.
+  e2e:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.24' }
+      - run: npm ci
+        working-directory: launcher
+      - name: Montar instância Prism de teste
+        run: |
+          set -e
+          I="$RUNNER_TEMP/inst"
+          mkdir -p "$I/minecraft/mods" "$I/minecraft/config"
+          echo '{"components":[{"uid":"net.minecraft","version":"1.21.1"},{"uid":"net.neoforged","version":"21.1.268"}],"formatVersion":1}' > "$I/mmc-pack.json"
+          url=$(curl -sf -A minezada-ci 'https://api.modrinth.com/v2/project/jei/version?loaders=%5B%22neoforge%22%5D&game_versions=%5B%221.21.1%22%5D' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].files[0].url))')
+          curl -sfL -o "$I/minecraft/mods/jei.jar" "$url"
+          echo "teste=1" > "$I/minecraft/config/minezada-teste.toml"
+          echo "{\"instancia\": $(node -p 'JSON.stringify(process.argv[1])' "$I"), \"servidor\": \"\"}" > "$RUNNER_TEMP/publicar.json"
+      - name: Gerar o pack com o publicador
+        working-directory: publicar
+        run: go run . -config "$RUNNER_TEMP/publicar.json" -saida "$RUNNER_TEMP/site/pack" -sem-pausa
+      - name: Servir o pack
+        run: |
+          cd "$RUNNER_TEMP/site" && (python -m http.server 8765 > /dev/null 2>&1 &) && sleep 2
+          curl -sf http://127.0.0.1:8765/pack/pack.toml
+      - name: Instalar tudo e sincronizar (Windows)
+        if: runner.os == 'Windows'
+        working-directory: launcher
+        env: { MINEZADA_PACK_URL: 'http://127.0.0.1:8765/pack/' }
+        run: |
+          node src/cli.js instalar --root "$RUNNER_TEMP/mz"
+          test -f "$RUNNER_TEMP/mz/instance/mods/"jei*.jar
+          test -f "$RUNNER_TEMP/mz/versions/neoforge-21.1.268/neoforge-21.1.268.json"
+      - name: Instalar, sincronizar e abrir o jogo (Linux)
+        if: runner.os == 'Linux'
+        working-directory: launcher
+        env:
+          MINEZADA_PACK_URL: 'http://127.0.0.1:8765/pack/'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri > /dev/null
+          xvfb-run -a -s "-screen 0 1280x720x24" node src/cli.js jogar --root "$RUNNER_TEMP/mz" --nick Teste --timeout 900
+      - name: Guardar logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.os }}
+          path: ${{ runner.temp }}/mz/instance/logs
+          if-no-files-found: ignore

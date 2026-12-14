@@ -1,0 +1,82 @@
+{
+  "name": "minezada-launcher",
+  "version": "1.0.0",
+  "description": "Launcher do servidor Minezada",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "author": "Minezada",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "smol-toml": "^1.9.1"
+  },
+  "productName": "Minezada Launcher",
+  "build": {
+    "appId": "br.minezada.launcher",
+    "productName": "Minezada Launcher",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "stallum",
+        "repo": "minezada-launcher",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Minezada-Launcher-Setup.${ext}",
+      "icon": "build/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Minezada Launcher"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Minezada-Launcher.${ext}",
+      "category": "Game",
+      "icon": "build/icon-512.png",
+      "executableArgs": [
+        "--no-sandbox"
+      ],
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "minezada-launcher"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.10.3",
+    "electron-builder": "^26.18.0"
+  }
+}
