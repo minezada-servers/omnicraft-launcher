@@ -122,7 +122,7 @@ function createWindow() {
     height: 620,
     minWidth: 820,
     minHeight: 560,
-    title: 'Minezada Launcher',
+    title: 'OmniCraft Launcher',
     backgroundColor: '#14161c',
     autoHideMenuBar: true,
     icon: path.join(__dirname, 'ui', 'icon.png'),

@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-const userAgent = "minezada-publicar/1.0"
+const userAgent = "omnicraft-publicar/1.0"
 
 var httpClient = &http.Client{Timeout: 60 * time.Second}
 
@@ -99,7 +99,7 @@ func modrinthProjects(ids []string) (map[string]mrProject, error) {
 }
 
 func mrBase() string {
-	if b := os.Getenv("MINEZADA_MODRINTH_API"); b != "" {
+	if b := os.Getenv("OMNICRAFT_MODRINTH_API"); b != "" {
 		return b
 	}
 	return "https://api.modrinth.com/v2"

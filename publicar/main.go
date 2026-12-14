@@ -1,4 +1,4 @@
-// minezada-publicar: lê a instância do Prism no PC do Artur, gera o modpack no
+// omnicraft-publicar: lê a instância do Prism no PC do Artur, gera o modpack no
 // formato packwiz e publica no GitHub. Os jogadores recebem a atualização na
 // próxima vez que abrirem o launcher.
 package main
@@ -38,11 +38,11 @@ type Config struct {
 }
 
 var defaultConfig = Config{
-	Instancia:      `C:\Users\SEU_USUARIO\AppData\Roaming\PrismLauncher\instances\Minezada`,
-	Repositorio:    "stallum/minezada-modpack",
+	Instancia:      `C:\Users\SEU_USUARIO\AppData\Roaming\PrismLauncher\instances\OmniCraft`,
+	Repositorio:    "stallum/omnicraft-modpack",
 	Branch:         "main",
 	PastaNoRepo:    "pack",
-	Nome:           "Minezada",
+	Nome:           "OmniCraft",
 	Servidor:       "",
 	Pastas:         []string{"mods", "config", "defaultconfigs", "kubejs", "resourcepacks", "shaderpacks", "global_packs"},
 	Ignorar:        []string{"*.disabled", "*.log", ".DS_Store", "Thumbs.db", "*.bak"},
@@ -87,7 +87,7 @@ func main() {
 	flag.BoolVar(&noPause, "sem-pausa", false, "não esperar Enter no final")
 	flag.Parse()
 
-	fmt.Println("=== Minezada - Publicar atualização do modpack ===")
+	fmt.Println("=== OmniCraft - Publicar atualização do modpack ===")
 
 	cfg, err := loadConfig(*cfgPath)
 	if err != nil {
@@ -125,7 +125,7 @@ func main() {
 
 	token := cfg.Token
 	if token == "" {
-		token = os.Getenv("MINEZADA_GITHUB_TOKEN")
+		token = os.Getenv("OMNICRAFT_GITHUB_TOKEN")
 	}
 	if token == "" {
 		token = askToken(*cfgPath, cfg)
@@ -154,7 +154,7 @@ func loadConfig(p string) (Config, error) {
 		cfg := defaultConfig
 		// tenta achar a instância do Prism automaticamente
 		if appdata := os.Getenv("APPDATA"); appdata != "" {
-			cfg.Instancia = filepath.Join(appdata, "PrismLauncher", "instances", "Minezada")
+			cfg.Instancia = filepath.Join(appdata, "PrismLauncher", "instances", "OmniCraft")
 		}
 		out, _ := json.MarshalIndent(cfg, "", "  ")
 		if werr := os.WriteFile(p, out, 0o644); werr != nil {
@@ -420,7 +420,7 @@ func buildPack(cfg Config, inst instance, files []file, version string) map[stri
 		"neoforge":  inst.neoforge,
 		"servidor":  cfg.Servidor,
 	}, "", "  ")
-	out["minezada.json"] = info
+	out["omnicraft.json"] = info
 	return out
 }
 

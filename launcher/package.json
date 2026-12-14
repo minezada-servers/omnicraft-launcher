@@ -1,7 +1,7 @@
 {
-  "name": "minezada-launcher",
+  "name": "omnicraft-launcher",
   "version": "1.0.0",
-  "description": "Launcher do servidor Minezada",
+  "description": "Launcher do modpack OmniCraft (servidor Minezada)",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
@@ -9,16 +9,16 @@
     "dist:win": "electron-builder --win --publish never",
     "dist:linux": "electron-builder --linux --publish never"
   },
-  "author": "Minezada",
+  "author": "OmniCraft",
   "license": "UNLICENSED",
   "dependencies": {
     "electron-updater": "^6.8.11",
     "smol-toml": "^1.9.1"
   },
-  "productName": "Minezada Launcher",
+  "productName": "OmniCraft Launcher",
   "build": {
-    "appId": "br.minezada.launcher",
-    "productName": "Minezada Launcher",
+    "appId": "br.omnicraft.launcher",
+    "productName": "OmniCraft Launcher",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -31,7 +31,7 @@
       {
         "provider": "github",
         "owner": "stallum",
-        "repo": "minezada-launcher",
+        "repo": "omnicraft-launcher",
         "releaseType": "release"
       }
     ],
@@ -44,14 +44,14 @@
           ]
         }
       ],
-      "artifactName": "Minezada-Launcher-Setup.${ext}",
+      "artifactName": "OmniCraft-Launcher-Setup.${ext}",
       "icon": "build/icon-512.png"
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
-      "shortcutName": "Minezada Launcher"
+      "shortcutName": "OmniCraft Launcher"
     },
     "linux": {
       "target": [
@@ -60,9 +60,15 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
         }
       ],
-      "artifactName": "Minezada-Launcher.${ext}",
+      "artifactName": "OmniCraft-Launcher-linux.${ext}",
       "category": "Game",
       "icon": "build/icon-512.png",
       "executableArgs": [
@@ -70,9 +76,12 @@
       ],
       "desktop": {
         "entry": {
-          "StartupWMClass": "minezada-launcher"
+          "StartupWMClass": "omnicraft-launcher"
         }
       }
+    },
+    "appImage": {
+      "artifactName": "OmniCraft-Launcher.AppImage"
     }
   },
   "devDependencies": {

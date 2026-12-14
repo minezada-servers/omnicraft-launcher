@@ -34,10 +34,10 @@ jobs:
       - name: Compilar o publicador (Windows e Linux)
         working-directory: publicar
         run: |
-          GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o ../minezada-publicar.exe .
-          GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -o ../minezada-publicar-linux .
+          GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o ../omnicraft-publicar.exe .
+          GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -o ../omnicraft-publicar-linux .
       - name: Anexar à release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${GITHUB_REF_NAME}" minezada-publicar.exe minezada-publicar-linux --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "${GITHUB_REF_NAME}" omnicraft-publicar.exe omnicraft-publicar-linux --clobber --repo "$GITHUB_REPOSITORY"

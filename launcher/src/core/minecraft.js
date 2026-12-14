@@ -248,9 +248,9 @@ class Minecraft {
       clientid: '0',
       auth_xuid: '0',
       user_type: 'legacy',
-      version_type: 'Minezada',
+      version_type: 'OmniCraft',
       natives_directory: path.join(this.root, 'natives', versionId),
-      launcher_name: 'minezada-launcher',
+      launcher_name: 'omnicraft-launcher',
       launcher_version: '1.0',
       classpath: cp.join(sep),
       classpath_separator: sep,
@@ -299,8 +299,8 @@ class Minecraft {
 }
 
 function defaultRoot() {
-  if (IS_WIN) return path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), '.minezada');
-  return path.join(os.homedir(), '.minezada');
+  if (IS_WIN) return path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), '.omnicraft');
+  return path.join(os.homedir(), '.omnicraft');
 }
 
 module.exports = { Minecraft, defaultRoot, ruleAllows, mavenPath };

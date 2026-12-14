@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
 
-const UA = 'MinezadaLauncher/1.0';
+const UA = 'OmniCraftLauncher/1.0';
 
 async function fetchRetry(url, opts = {}, tries = 4) {
   let lastErr;

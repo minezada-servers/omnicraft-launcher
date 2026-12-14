@@ -1,11 +1,11 @@
 'use strict';
-// Sincroniza o modpack (formato packwiz) publicado pelo minezada-publicar para uma pasta do jogo.
+// Sincroniza o modpack (formato packwiz) publicado pelo omnicraft-publicar para uma pasta do jogo.
 const fs = require('fs');
 const path = require('path');
 const TOML = require('smol-toml');
 const net = require('./net');
 
-const STATE_FILE = '.minezada-pack.json';
+const STATE_FILE = '.omnicraft-pack.json';
 
 // Resolve a URL base do pack. Com GitHub, fixa no commit mais recente para que
 // pack.toml, index.toml e os arquivos venham todos da mesma versão (sem cache velho).
@@ -47,10 +47,17 @@ async function readState(gameDir) {
 // Busca só as informações do pack (versão, Minecraft, NeoForge, servidor).
 async function fetchInfo(source) {
   const base = await resolveBase(source);
-  const pack = TOML.parse(await net.getText(base + 'pack.toml'));
+  let packText;
+  try {
+    packText = await net.getText(base + 'pack.toml');
+  } catch (e) {
+    if (/HTTP 404/.test(e.message)) throw new Error('O modpack ainda não foi publicado. Aguarde o Artur publicar e tente de novo.');
+    throw new Error('Não consegui baixar o modpack. Verifique sua internet. (' + e.message + ')');
+  }
+  const pack = TOML.parse(packText);
   let extra = {};
   try {
-    extra = await net.getJSON(base + 'minezada.json');
+    extra = await net.getJSON(base + 'omnicraft.json');
   } catch {}
   return { base, pack, extra };
 }

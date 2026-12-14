@@ -1,41 +1,41 @@
-# Minezada Launcher
+# OmniCraft Launcher
 
-Launcher do servidor Minezada (Minecraft 1.21.1 + NeoForge 21.1.268) e o publicador
+Launcher do modpack OmniCraft, do servidor Minezada (Minecraft 1.21.1 + NeoForge 21.1.268), e o publicador
 que leva as atualizações do modpack do PC do Artur para todos os jogadores.
 
 ```
-PC do Artur (Prism)  --minezada-publicar-->  GitHub (stallum/minezada-modpack)
+PC do Artur (Prism)  --omnicraft-publicar-->  GitHub (stallum/omnicraft-modpack)
                                                   |
-                     Minezada Launcher  <---------+  (confere e baixa a cada "Jogar")
+                     OmniCraft Launcher  <---------+  (confere e baixa a cada "Jogar")
 ```
 
 ## Para os jogadores
 
 1. Baixe o launcher:
-   - Windows: `Minezada-Launcher-Setup.exe`
-   - Linux: `Minezada-Launcher.AppImage` (dê permissão: `chmod +x Minezada-Launcher.AppImage`;
+   - Windows: `OmniCraft-Launcher-Setup.exe`
+   - Linux: `OmniCraft-Launcher.AppImage` ou `OmniCraft-Launcher-linux.tar.gz` (extraia e abra `omnicraft-launcher`, não precisa de FUSE)
      no Ubuntu 22.04+ pode ser preciso `sudo apt install libfuse2`)
 2. Escolha seu nick e clique em **Jogar**. Na primeira vez ele baixa o Java 21, o Minecraft,
    o NeoForge e o modpack (uns 2 GB). Depois só baixa o que mudou.
 3. Tem conta original da Microsoft? Instale o [Prism Launcher](https://prismlauncher.org/download/),
-   entre com sua conta nele e use **Abrir no Prism**: o launcher cria a instância "Minezada"
+   entre com sua conta nele e use **Abrir no Prism**: o launcher cria a instância "OmniCraft"
    no Prism e mantém o modpack atualizado lá também.
 
 Requisitos: 6 GB de RAM e 6 GB de disco livre. O launcher usa 4 GB para o jogo por padrão
-(ajustável). Os arquivos ficam em `%APPDATA%\.minezada` (Windows) ou `~/.minezada` (Linux).
+(ajustável). Os arquivos ficam em `%APPDATA%\.omnicraft` (Windows) ou `~/.omnicraft` (Linux).
 
 Mods que o jogador colocar por conta própria na pasta `mods` não são apagados. Configurações
 alteradas pelo jogador só são sobrescritas quando o Artur publica uma nova versão daquele arquivo.
 
 ## Para o Artur: publicar uma atualização do modpack
 
-1. Monte/atualize o modpack normalmente no Prism (instância "Minezada").
-2. Rode `minezada-publicar.exe` (está nas Releases deste repositório).
+1. Monte/atualize o modpack normalmente no Prism (instância "OmniCraft").
+2. Rode `omnicraft-publicar.exe` (está nas Releases deste repositório).
    - Na primeira vez ele cria o `publicar.json` ao lado do programa: confira o caminho da
-     `instancia` (ex.: `C:\Users\Artur\AppData\Roaming\PrismLauncher\instances\Minezada`) e
-     preencha `servidor` com o IP (ex.: `jogar.minezada.com.br:25565`).
+     `instancia` (ex.: `C:\Users\Artur\AppData\Roaming\PrismLauncher\instances\OmniCraft`) e
+     preencha `servidor` com o IP (ex.: `jogar.exemplo.com.br:25565`).
    - Depois ele pede um token do GitHub (Fine-grained token com acesso ao repositório
-     `minezada-modpack`, permissão **Contents: Read and write**). Fica salvo no `publicar.json`;
+     `omnicraft-modpack`, permissão **Contents: Read and write**). Fica salvo no `publicar.json`;
      não compartilhe esse arquivo.
 3. Pronto: na próxima vez que cada jogador clicar em Jogar, recebe a atualização.
 
@@ -45,7 +45,7 @@ Modrinth são baixados de lá; os outros (ex.: o mod do celular) vão junto no r
 Mods só de cliente (detectados pelo Modrinth, ou listados em `somente_cliente`) não vão para o
 servidor. `.disabled` e logs são ignorados.
 
-Para testar sem publicar: `minezada-publicar.exe -saida C:\teste-pack`.
+Para testar sem publicar: `omnicraft-publicar.exe -saida C:\teste-pack`.
 
 ## Atualizar os mods do servidor
 
@@ -61,5 +61,6 @@ baixa a mesma versão do modpack, só com o que é de servidor.
   gera o `.exe`, o `.AppImage` e o publicador. Os launchers instalados se atualizam sozinhos.
 
 Downloads fixos (sempre a última versão):
-- https://github.com/stallum/minezada-launcher/releases/latest/download/Minezada-Launcher-Setup.exe
-- https://github.com/stallum/minezada-launcher/releases/latest/download/Minezada-Launcher.AppImage
+- https://github.com/stallum/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher-Setup.exe
+- https://github.com/stallum/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher.AppImage
+- https://github.com/stallum/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher-linux.tar.gz

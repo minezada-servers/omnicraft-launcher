@@ -74,7 +74,7 @@ func (g *github) publish(prefix string, files map[string][]byte, message string)
 	if ae, ok := err.(*apiError); ok && (ae.status == 409 || ae.status == 404) {
 		// repositório vazio: cria um README para ter o primeiro commit
 		fmt.Println("Repositório vazio, criando o primeiro commit...")
-		readme := base64.StdEncoding.EncodeToString([]byte("# Modpack Minezada\n\nGerado automaticamente pelo minezada-publicar. Não edite à mão.\n"))
+		readme := base64.StdEncoding.EncodeToString([]byte("# Modpack OmniCraft\n\nGerado automaticamente pelo omnicraft-publicar. Não edite à mão.\n"))
 		if err := g.call("PUT", "/contents/README.md", map[string]string{"message": "Início", "content": readme, "branch": g.branch}, nil); err != nil {
 			return 0, err
 		}

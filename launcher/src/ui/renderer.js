@@ -1,6 +1,6 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
-const api = window.minezada;
+const api = window.omnicraft;
 const NICK_RE = /^[A-Za-z0-9_]{3,16}$/;
 let settings;
 

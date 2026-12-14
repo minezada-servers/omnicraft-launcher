@@ -5,7 +5,7 @@ const path = require('path');
 const os = require('os');
 const { spawn, execFileSync } = require('child_process');
 
-const INSTANCE = 'Minezada';
+const INSTANCE = 'OmniCraft';
 
 function candidates() {
   const home = os.homedir();
@@ -54,7 +54,7 @@ function find(customExe) {
   return null;
 }
 
-// Cria (ou atualiza as versões de) a instância Minezada. Devolve a pasta do jogo.
+// Cria (ou atualiza as versões de) a instância OmniCraft. Devolve a pasta do jogo.
 async function ensureInstance(prism, { mc, neoforge, server, memoryMB }) {
   const dir = path.join(prism.data, 'instances', INSTANCE);
   await fs.promises.mkdir(path.join(dir, 'minecraft'), { recursive: true });

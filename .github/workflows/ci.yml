@@ -50,9 +50,9 @@ jobs:
           I="$RUNNER_TEMP/inst"
           mkdir -p "$I/minecraft/mods" "$I/minecraft/config"
           echo '{"components":[{"uid":"net.minecraft","version":"1.21.1"},{"uid":"net.neoforged","version":"21.1.268"}],"formatVersion":1}' > "$I/mmc-pack.json"
-          url=$(curl -sf -A minezada-ci 'https://api.modrinth.com/v2/project/jei/version?loaders=%5B%22neoforge%22%5D&game_versions=%5B%221.21.1%22%5D' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].files[0].url))')
+          url=$(curl -sf -A omnicraft-ci 'https://api.modrinth.com/v2/project/jei/version?loaders=%5B%22neoforge%22%5D&game_versions=%5B%221.21.1%22%5D' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].files[0].url))')
           curl -sfL -o "$I/minecraft/mods/jei.jar" "$url"
-          echo "teste=1" > "$I/minecraft/config/minezada-teste.toml"
+          echo "teste=1" > "$I/minecraft/config/omnicraft-teste.toml"
           echo "{\"instancia\": $(node -p 'JSON.stringify(process.argv[1])' "$I"), \"servidor\": \"\"}" > "$RUNNER_TEMP/publicar.json"
       - name: Gerar o pack com o publicador
         working-directory: publicar
@@ -64,7 +64,7 @@ jobs:
       - name: Instalar tudo e sincronizar (Windows)
         if: runner.os == 'Windows'
         working-directory: launcher
-        env: { MINEZADA_PACK_URL: 'http://127.0.0.1:8765/pack/' }
+        env: { OMNICRAFT_PACK_URL: 'http://127.0.0.1:8765/pack/' }
         run: |
           node src/cli.js instalar --root "$RUNNER_TEMP/mz"
           test -f "$RUNNER_TEMP/mz/instance/mods/"jei*.jar
@@ -73,7 +73,7 @@ jobs:
         if: runner.os == 'Linux'
         working-directory: launcher
         env:
-          MINEZADA_PACK_URL: 'http://127.0.0.1:8765/pack/'
+          OMNICRAFT_PACK_URL: 'http://127.0.0.1:8765/pack/'
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri > /dev/null
