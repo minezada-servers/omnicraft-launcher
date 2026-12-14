@@ -45,7 +45,7 @@ var defaultConfig = Config{
 	Nome:           "OmniCraft",
 	Servidor:       "",
 	Pastas:         []string{"mods", "config", "defaultconfigs", "kubejs", "resourcepacks", "shaderpacks", "global_packs", "patchouli_books"},
-	Ignorar:        []string{"*.disabled", "*.log", ".DS_Store", "Thumbs.db", "*.bak"},
+	Ignorar:        []string{"*.pw.toml", "*.disabled", "*.log", ".DS_Store", "Thumbs.db", "*.bak"},
 	SomenteCliente: []string{},
 	SomenteServ:    []string{},
 }
@@ -85,18 +85,29 @@ func main() {
 	outDir := flag.String("saida", "", "gera o pack nesta pasta local em vez de publicar no GitHub (teste)")
 	msg := flag.String("mensagem", "", "descrição da atualização")
 	flag.BoolVar(&noPause, "sem-pausa", false, "não esperar Enter no final")
+	jogo := flag.String("jogo", "", "usa esta pasta do jogo direto (sem instância do Prism); exige -minecraft e -neoforge")
+	mcFlag := flag.String("minecraft", "1.21.1", "versão do Minecraft (com -jogo)")
+	neoFlag := flag.String("neoforge", "21.1.268", "versão do NeoForge (com -jogo)")
 	flag.Parse()
 
 	fmt.Println("=== OmniCraft - Publicar atualização do modpack ===")
 
-	cfg, err := loadConfig(*cfgPath)
-	if err != nil {
+	var cfg Config
+	var err error
+	if _, statErr := os.Stat(*cfgPath); statErr != nil && *jogo != "" {
+		cfg = defaultConfig // modo automático (GitHub Actions) sem publicar.json
+	} else if cfg, err = loadConfig(*cfgPath); err != nil {
 		fatal("%v", err)
 	}
 
-	inst, err := readInstance(cfg.Instancia)
-	if err != nil {
-		fatal("%v", err)
+	var inst instance
+	if *jogo != "" {
+		inst = instance{gameDir: *jogo, mc: *mcFlag, neoforge: *neoFlag}
+	} else {
+		inst, err = readInstance(cfg.Instancia)
+		if err != nil {
+			fatal("%v", err)
+		}
 	}
 	fmt.Printf("Instância: %s\nMinecraft %s, NeoForge %s\n", inst.gameDir, inst.mc, inst.neoforge)
 
@@ -255,6 +266,9 @@ func scan(cfg Config, gameDir string) ([]file, error) {
 				return err
 			}
 			if d.IsDir() {
+				if d.Name() == ".index" || d.Name() == ".git" {
+					return filepath.SkipDir // metadados internos do Prism
+				}
 				return nil
 			}
 			rel, _ := filepath.Rel(gameDir, p)
