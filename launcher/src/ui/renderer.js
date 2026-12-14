@@ -40,8 +40,8 @@ async function init() {
   }
   if (!settings.nick) $('nick').focus();
   const p = await api.packInfo();
-  if (p) showPack(p);
-  else setStatus('Sem conexão com o servidor do modpack. Verifique sua internet.', true);
+  if (p && !p.error) showPack(p);
+  else setStatus((p && p.error) || 'Sem conexão com o servidor do modpack. Verifique sua internet.', true);
 }
 
 function updateRam() {

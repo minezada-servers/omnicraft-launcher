@@ -139,7 +139,7 @@ ipcMain.handle('pack:info', async () => {
     return { version: info.pack.version, mc: info.pack.versions.minecraft, neo: info.pack.versions.neoforge, server: info.extra.servidor || '' };
   } catch (e) {
     log('Não foi possível verificar o modpack: ' + e.message);
-    return null;
+    return { error: e.message };
   }
 });
 ipcMain.handle('play', () => guarded(play));
