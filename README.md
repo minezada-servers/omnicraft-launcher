@@ -40,7 +40,7 @@ alteradas pelo jogador só são sobrescritas quando o Artur publica uma nova ver
 3. Pronto: na próxima vez que cada jogador clicar em Jogar, recebe a atualização.
 
 O que é publicado: as pastas `mods`, `config`, `defaultconfigs`, `kubejs`, `resourcepacks`,
-`shaderpacks` e `global_packs` (ajustável em `pastas` no `publicar.json`). Mods que existem no
+`shaderpacks`, `global_packs` e `patchouli_books` (ajustável em `pastas` no `publicar.json`). Mods que existem no
 Modrinth são baixados de lá; os outros (ex.: o mod do celular) vão junto no repositório.
 Mods só de cliente (detectados pelo Modrinth, ou listados em `somente_cliente`) não vão para o
 servidor. `.disabled` e logs são ignorados.

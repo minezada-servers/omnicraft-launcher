@@ -44,7 +44,7 @@ var defaultConfig = Config{
 	PastaNoRepo:    "pack",
 	Nome:           "OmniCraft",
 	Servidor:       "",
-	Pastas:         []string{"mods", "config", "defaultconfigs", "kubejs", "resourcepacks", "shaderpacks", "global_packs"},
+	Pastas:         []string{"mods", "config", "defaultconfigs", "kubejs", "resourcepacks", "shaderpacks", "global_packs", "patchouli_books"},
 	Ignorar:        []string{"*.disabled", "*.log", ".DS_Store", "Thumbs.db", "*.bak"},
 	SomenteCliente: []string{},
 	SomenteServ:    []string{},
