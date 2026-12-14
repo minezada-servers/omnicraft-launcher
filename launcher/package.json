@@ -30,7 +30,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "stallum",
+        "owner": "minezada-servers",
         "repo": "omnicraft-launcher",
         "releaseType": "release"
       }

@@ -39,7 +39,7 @@ type Config struct {
 
 var defaultConfig = Config{
 	Instancia:      `C:\Users\SEU_USUARIO\AppData\Roaming\PrismLauncher\instances\OmniCraft`,
-	Repositorio:    "stallum/omnicraft-modpack",
+	Repositorio:    "minezada-servers/omnicraft-modpack",
 	Branch:         "main",
 	PastaNoRepo:    "pack",
 	Nome:           "OmniCraft",

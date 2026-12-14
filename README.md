@@ -4,7 +4,7 @@ Launcher do modpack OmniCraft, do servidor Minezada (Minecraft 1.21.1 + NeoForge
 que leva as atualizações do modpack do PC do Artur para todos os jogadores.
 
 ```
-PC do Artur (Prism)  --omnicraft-publicar-->  GitHub (stallum/omnicraft-modpack)
+PC do Artur (Prism)  --omnicraft-publicar-->  GitHub (minezada-servers/omnicraft-modpack)
                                                   |
                      OmniCraft Launcher  <---------+  (confere e baixa a cada "Jogar")
 ```
@@ -61,6 +61,6 @@ baixa a mesma versão do modpack, só com o que é de servidor.
   gera o `.exe`, o `.AppImage` e o publicador. Os launchers instalados se atualizam sozinhos.
 
 Downloads fixos (sempre a última versão):
-- https://github.com/stallum/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher-Setup.exe
-- https://github.com/stallum/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher.AppImage
-- https://github.com/stallum/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher-linux.tar.gz
+- https://github.com/minezada-servers/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher-Setup.exe
+- https://github.com/minezada-servers/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher.AppImage
+- https://github.com/minezada-servers/omnicraft-launcher/releases/latest/download/OmniCraft-Launcher-linux.tar.gz
