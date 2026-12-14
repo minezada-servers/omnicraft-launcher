@@ -59,8 +59,9 @@ jobs:
         run: go run . -config "$RUNNER_TEMP/publicar.json" -saida "$RUNNER_TEMP/site/pack" -sem-pausa
       - name: Servir o pack
         run: |
-          cd "$RUNNER_TEMP/site" && (python -m http.server 8765 > /dev/null 2>&1 &) && sleep 2
-          curl -sf http://127.0.0.1:8765/pack/pack.toml
+          cd "$RUNNER_TEMP/site" && (python -m http.server 8765 > /dev/null 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/pack/pack.toml && break; sleep 2; done
+          curl -sf http://127.0.0.1:8765/pack/pack.toml > /dev/null
       - name: Instalar tudo e sincronizar (Windows)
         if: runner.os == 'Windows'
         working-directory: launcher
