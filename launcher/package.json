@@ -1,6 +1,6 @@
 {
   "name": "omnicraft-launcher",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Launcher do modpack OmniCraft (servidor Minezada)",
   "main": "src/main.js",
   "scripts": {

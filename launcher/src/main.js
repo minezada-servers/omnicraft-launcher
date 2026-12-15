@@ -19,12 +19,25 @@ function totalRamMB() {
   return Math.floor(os.totalmem() / 1024 / 1024);
 }
 
+// Memória recomendada: o modpack precisa de uns 4,5 GB só para abrir o mundo.
+// Usa 6 GB quando o PC aguenta (deixando pelo menos 2 GB para o sistema).
+function recommendedMemoryMB() {
+  const free = totalRamMB() - 2048;
+  return Math.max(config.minMemoryMB, Math.min(config.defaultMemoryMB, Math.floor(free / 512) * 512));
+}
+
 function loadSettings() {
   let s = {};
   try {
     s = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
   } catch {}
-  return { nick: '', memoryMB: config.defaultMemoryMB, prismExe: '', mode: 'offline', ...s };
+  const out = { nick: '', memoryMB: recommendedMemoryMB(), prismExe: '', mode: 'offline', ...s };
+  // versões antigas salvavam 4 GB por padrão, o que não basta para o modpack: sobe uma vez
+  if (!s.memV) {
+    out.memoryMB = Math.max(out.memoryMB, recommendedMemoryMB());
+    out.memV = 2;
+  }
+  return out;
 }
 function saveSettings(s) {
   fs.mkdirSync(root, { recursive: true });

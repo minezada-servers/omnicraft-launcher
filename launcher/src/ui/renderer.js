@@ -43,11 +43,11 @@ async function init() {
   $('ram').max = String(Math.floor(max / 512) * 512);
   $('ram').value = String(Math.min(settings.memoryMB, Number($('ram').max)));
   updateRam();
-  if (settings.totalRamMB < 6000) {
-    $('ramHint').textContent = `Seu PC tem ${gb(settings.totalRamMB)} de RAM. O recomendado é 6 GB ou mais.`;
+  if (settings.totalRamMB < 8000) {
+    $('ramHint').textContent = `Seu PC tem ${gb(settings.totalRamMB)} de RAM. O modpack precisa de 6 GB livres para o jogo; feche outros programas.`;
     $('ramHint').classList.add('warn');
   } else {
-    $('ramHint').textContent = `Seu PC tem ${gb(settings.totalRamMB)} de RAM. 4 GB costuma ser suficiente.`;
+    $('ramHint').textContent = `Seu PC tem ${gb(settings.totalRamMB)} de RAM. Use 6 GB para o modpack rodar liso.`;
   }
   if (mode === 'offline' && !settings.nick) $('nick').focus();
   const p = await api.packInfo();
