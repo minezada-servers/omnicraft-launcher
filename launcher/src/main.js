@@ -24,7 +24,7 @@ function loadSettings() {
   try {
     s = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
   } catch {}
-  return { nick: '', memoryMB: config.defaultMemoryMB, prismExe: '', ...s };
+  return { nick: '', memoryMB: config.defaultMemoryMB, prismExe: '', mode: 'offline', ...s };
 }
 function saveSettings(s) {
   fs.mkdirSync(root, { recursive: true });
@@ -100,19 +100,28 @@ async function play() {
 
 async function playPrism() {
   const s = loadSettings();
-  const p = prism.find(s.prismExe);
-  if (!p) {
-    return { needPrism: true };
-  }
+  if (game) throw new Error('O jogo já está aberto.');
+  fs.mkdirSync(root, { recursive: true });
   const info = await pack.fetchInfo(config.packSource);
   const mc = info.pack.versions.minecraft;
   const neo = info.pack.versions.neoforge;
   const server = info.extra.servidor || '';
   send('pack', { version: info.pack.version, mc, neo, server });
-  const dir = await prism.ensureInstance(p, { mc, neoforge: neo, server, memoryMB: s.memoryMB });
+  // Java do OmniCraft, para o Prism não precisar baixar outro
+  const m = new Minecraft(root, log);
+  const javaBin = await m.installJava('java-runtime-delta', status, progress);
+  let p = prism.findInstalled(s.prismExe);
+  if (p) log('Usando o Prism Launcher já instalado: ' + (p.exe || p.flatpak));
+  else {
+    p = await prism.ensureManaged(root, { onStatus: status, onProgress: progress });
+    await prism.seedManagedConfig(p);
+  }
+  const dir = await prism.ensureInstance(p, { mc, neoforge: neo, server, memoryMB: s.memoryMB, javaPath: javaBin });
   await pack.sync({ source: config.packSource, gameDir: dir, side: 'client', onStatus: status, onProgress: progress, info });
-  status('Abrindo pelo Prism Launcher... (faça login com sua conta Microsoft no Prism, se ainda não fez)');
+  if (prism.hasMicrosoftAccount(p)) status('Abrindo o jogo com sua conta Microsoft...');
+  else status('Na primeira vez, o Prism pede o login da sua conta Microsoft. Depois de entrar, o jogo abre sozinho.');
   prism.launch(p, server);
+  setTimeout(() => win && !win.isDestroyed() && win.minimize(), 6000);
   return {};
 }
 
@@ -132,7 +141,7 @@ function createWindow() {
 }
 
 ipcMain.handle('settings:get', () => ({ ...loadSettings(), totalRamMB: totalRamMB(), root, appVersion: app.getVersion() }));
-ipcMain.handle('settings:save', (_e, s) => saveSettings({ nick: s.nick, memoryMB: s.memoryMB }));
+ipcMain.handle('settings:save', (_e, s) => saveSettings({ nick: s.nick, memoryMB: s.memoryMB, mode: s.mode === 'microsoft' ? 'microsoft' : 'offline' }));
 ipcMain.handle('pack:info', async () => {
   try {
     const info = await pack.fetchInfo(config.packSource);
@@ -144,15 +153,6 @@ ipcMain.handle('pack:info', async () => {
 });
 ipcMain.handle('play', () => guarded(play));
 ipcMain.handle('play:prism', () => guarded(playPrism));
-ipcMain.handle('prism:choose', async () => {
-  const r = await dialog.showOpenDialog(win, {
-    title: 'Onde está o Prism Launcher?',
-    properties: ['openFile'],
-    filters: process.platform === 'win32' ? [{ name: 'Prism Launcher', extensions: ['exe'] }] : [],
-  });
-  if (r.canceled || !r.filePaths[0]) return null;
-  return saveSettings({ prismExe: r.filePaths[0] });
-});
 ipcMain.handle('folder:open', () => {
   fs.mkdirSync(gameDir, { recursive: true });
   return shell.openPath(gameDir);

@@ -17,9 +17,10 @@ PC do Artur (Prism)  --omnicraft-publicar-->  GitHub (minezada-servers/omnicraft
      no Ubuntu 22.04+ pode ser preciso `sudo apt install libfuse2`)
 2. Escolha seu nick e clique em **Jogar**. Na primeira vez ele baixa o Java 21, o Minecraft,
    o NeoForge e o modpack (uns 2 GB). Depois só baixa o que mudou.
-3. Tem conta original da Microsoft? Instale o [Prism Launcher](https://prismlauncher.org/download/),
-   entre com sua conta nele e use **Abrir no Prism**: o launcher cria a instância "OmniCraft"
-   no Prism e mantém o modpack atualizado lá também.
+3. Tem conta original da Microsoft? Escolha **Conta Microsoft** e clique em Jogar. O launcher usa
+   o Prism Launcher por baixo: se você já tem o Prism, ele usa o seu (com suas contas); se não tem,
+   baixa uma cópia só para o OmniCraft. Na primeira vez o Prism pede o login da Microsoft.
+   Memória, servidor e Java escolhidos no OmniCraft são aplicados na instância do Prism a cada Jogar.
 
 Requisitos: 6 GB de RAM e 6 GB de disco livre. O launcher usa 4 GB para o jogo por padrão
 (ajustável). Os arquivos ficam em `%APPDATA%\.omnicraft` (Windows) ou `~/.omnicraft` (Linux).

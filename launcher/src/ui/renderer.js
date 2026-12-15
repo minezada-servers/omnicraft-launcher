@@ -22,12 +22,23 @@ function appendLog(line) {
 
 function setBusy(b) {
   $('play').disabled = b;
-  $('prism').disabled = b;
+}
+
+let mode = 'offline';
+function setMode(m) {
+  mode = m;
+  $('modeOffline').classList.toggle('on', m === 'offline');
+  $('modeMicrosoft').classList.toggle('on', m === 'microsoft');
+  $('modeOffline').setAttribute('aria-checked', String(m === 'offline'));
+  $('modeMicrosoft').setAttribute('aria-checked', String(m === 'microsoft'));
+  $('offlineBox').hidden = m !== 'offline';
+  $('msBox').hidden = m !== 'microsoft';
 }
 
 async function init() {
   settings = await api.getSettings();
   $('nick').value = settings.nick || '';
+  setMode(settings.mode === 'microsoft' ? 'microsoft' : 'offline');
   const max = Math.max(2048, Math.min(16384, settings.totalRamMB - 2048));
   $('ram').max = String(Math.floor(max / 512) * 512);
   $('ram').value = String(Math.min(settings.memoryMB, Number($('ram').max)));
@@ -38,7 +49,7 @@ async function init() {
   } else {
     $('ramHint').textContent = `Seu PC tem ${gb(settings.totalRamMB)} de RAM. 4 GB costuma ser suficiente.`;
   }
-  if (!settings.nick) $('nick').focus();
+  if (mode === 'offline' && !settings.nick) $('nick').focus();
   const p = await api.packInfo();
   if (p && !p.error) showPack(p);
   else setStatus((p && p.error) || 'Sem conexão com o servidor do modpack. Verifique sua internet.', true);
@@ -49,7 +60,7 @@ function updateRam() {
 }
 
 function save() {
-  return api.saveSettings({ nick: $('nick').value.trim(), memoryMB: Number($('ram').value) });
+  return api.saveSettings({ nick: $('nick').value.trim(), memoryMB: Number($('ram').value), mode });
 }
 
 $('nick').addEventListener('input', () => {
@@ -62,16 +73,21 @@ $('ram').addEventListener('change', save);
 
 async function run(fn) {
   await save();
-  $('prismMissing').hidden = true;
   const r = await fn();
   if (!r.ok) setStatus(r.error, true);
-  else if (r.needPrism) {
-    $('prismMissing').hidden = false;
-    setStatus('Instale o Prism Launcher para usar sua conta original.', true);
-  }
 }
 
+$('modeOffline').addEventListener('click', () => {
+  setMode('offline');
+  save();
+});
+$('modeMicrosoft').addEventListener('click', () => {
+  setMode('microsoft');
+  save();
+});
+
 $('play').addEventListener('click', () => {
+  if (mode === 'microsoft') return run(api.playPrism);
   if (!NICK_RE.test($('nick').value.trim())) {
     $('nick').classList.add('bad');
     $('nick').focus();
@@ -80,12 +96,6 @@ $('play').addEventListener('click', () => {
   }
   run(api.play);
 });
-$('prism').addEventListener('click', () => run(api.playPrism));
-$('prismDownload').addEventListener('click', () => api.openExternal('https://prismlauncher.org/download/'));
-$('prismChoose').addEventListener('click', async () => {
-  const s = await api.choosePrism();
-  if (s) run(api.playPrism);
-});
 $('openFolder').addEventListener('click', () => api.openFolder());
 $('toggleLog').addEventListener('click', () => {
   const el = $('log');
@@ -93,7 +103,7 @@ $('toggleLog').addEventListener('click', () => {
   $('toggleLog').textContent = el.hidden ? 'Mostrar registro' : 'Esconder registro';
 });
 
-const LABEL = { minecraft: 'Minecraft', java: 'Java', neoforge: 'NeoForge', modpack: 'modpack', metadados: 'modpack' };
+const LABEL = { prism: 'Prism Launcher', minecraft: 'Minecraft', java: 'Java', neoforge: 'NeoForge', modpack: 'modpack', metadados: 'modpack' };
 api.on('status', (t) => setStatus(t));
 api.on('log', appendLog);
 api.on('busy', setBusy);

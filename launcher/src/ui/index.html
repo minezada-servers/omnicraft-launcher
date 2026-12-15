@@ -24,25 +24,27 @@
   </section>
 
   <section class="panel">
-    <label for="nick">Seu nick</label>
-    <input id="nick" maxlength="16" placeholder="ex.: Steve_BR" autocomplete="off" spellcheck="false">
-    <p class="hint" id="nickHint">3 a 16 caracteres: letras, números e _</p>
+    <label>Como você entra?</label>
+    <div class="seg" role="radiogroup">
+      <button id="modeOffline" class="segbtn" role="radio">Só com nick</button>
+      <button id="modeMicrosoft" class="segbtn" role="radio">Conta Microsoft</button>
+    </div>
+
+    <div id="offlineBox">
+      <label for="nick">Seu nick</label>
+      <input id="nick" maxlength="16" placeholder="ex.: Steve_BR" autocomplete="off" spellcheck="false">
+      <p class="hint" id="nickHint">3 a 16 caracteres: letras, números e _</p>
+    </div>
+    <div id="msBox" hidden>
+      <p class="hint ms">Usa sua conta original pelo Prism Launcher, que o OmniCraft instala e configura sozinho.
+        Na primeira vez, é só entrar com a conta Microsoft quando o Prism pedir.</p>
+    </div>
 
     <label for="ram">Memória para o jogo: <strong id="ramLabel">4 GB</strong></label>
     <input id="ram" type="range" min="2048" max="8192" step="512" value="4096">
     <p class="hint" id="ramHint"></p>
 
     <button id="play" class="primary">Jogar</button>
-    <button id="prism" class="secondary">Abrir no Prism</button>
-    <p class="hint center">Tem conta original da Microsoft? Use “Abrir no Prism” para entrar com ela.</p>
-
-    <div id="prismMissing" class="notice" hidden>
-      <p>Não achei o Prism Launcher neste computador.</p>
-      <div class="row">
-        <button id="prismDownload" class="link">Baixar o Prism</button>
-        <button id="prismChoose" class="link">Já tenho: escolher o programa</button>
-      </div>
-    </div>
   </section>
 
   <section class="statusbar">
