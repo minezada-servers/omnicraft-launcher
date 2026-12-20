@@ -6,6 +6,7 @@
 const path = require('path');
 const config = require('./config');
 const pack = require('./core/pack');
+const teclas = require('./core/teclas');
 const { Minecraft, defaultRoot } = require('./core/minecraft');
 
 function args() {
@@ -48,6 +49,8 @@ async function main() {
       onProgress,
     });
     await pack.sync({ source: config.packSource, gameDir, side: 'client', onStatus, onProgress, info });
+    const n = teclas.migrar(gameDir);
+    if (n) console.log(`Teclas de atalho do modpack aplicadas (${n}).`);
     if (cmd === 'instalar') return;
     const spec = await m.buildLaunch({ versionId, javaBin, gameDir, username: o.nick || 'Teste', memoryMB: Number(o.memoria || 3072), server: o.servidor || '' });
     console.log('Abrindo o jogo...');
