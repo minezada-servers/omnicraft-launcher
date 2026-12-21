@@ -5,6 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const config = require('./config');
 const pack = require('./core/pack');
+const teclas = require('./core/teclas');
 const prism = require('./core/prism');
 const { Minecraft, defaultRoot } = require('./core/minecraft');
 
@@ -79,6 +80,16 @@ async function guarded(fn) {
   }
 }
 
+// Teclas novas do modpack para quem já jogava (uma vez só; depois o jogador muda o que quiser)
+function aplicarTeclas(dir) {
+  try {
+    const n = teclas.migrar(dir);
+    if (n) log(`Teclas de atalho do modpack aplicadas (${n}).`);
+  } catch (e) {
+    log('Não consegui aplicar as teclas do modpack: ' + e.message);
+  }
+}
+
 async function play() {
   const s = loadSettings();
   if (!validNick(s.nick)) throw new Error('Escolha um nick de 3 a 16 caracteres (letras, números e _).');
@@ -91,6 +102,7 @@ async function play() {
   const m = new Minecraft(root, log);
   const { versionId, javaBin } = await m.prepare({ mc, neoforge: neo, onStatus: status, onProgress: progress });
   await pack.sync({ source: config.packSource, gameDir, side: 'client', onStatus: status, onProgress: progress, info });
+  aplicarTeclas(gameDir);
   status('Abrindo o Minecraft...');
   const spec = await m.buildLaunch({
     versionId,
@@ -131,6 +143,7 @@ async function playPrism() {
   }
   const dir = await prism.ensureInstance(p, { mc, neoforge: neo, server, memoryMB: s.memoryMB, javaPath: javaBin });
   await pack.sync({ source: config.packSource, gameDir: dir, side: 'client', onStatus: status, onProgress: progress, info });
+  aplicarTeclas(dir);
   if (prism.hasMicrosoftAccount(p)) status('Abrindo o jogo com sua conta Microsoft...');
   else status('Na primeira vez, o Prism pede o login da sua conta Microsoft. Depois de entrar, o jogo abre sozinho.');
   prism.launch(p, server);
